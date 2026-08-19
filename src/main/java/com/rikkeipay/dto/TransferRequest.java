@@ -1,0 +1,1 @@
+package com.rikkeipay.dto; import jakarta.validation.constraints.*; import java.math.BigDecimal; public record TransferRequest(@NotBlank String senderAccountId, @NotBlank String receiverAccountNumber, @NotBlank @Pattern(regexp="^(VCB|TCB|MB|ACB|BIDV|VPB|TPB|SHB|STB|MSB)$") String bankCode, @NotNull @DecimalMin("10000") BigDecimal amount, @Size(max=200) String description) {}
